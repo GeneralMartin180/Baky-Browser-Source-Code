@@ -1,0 +1,99 @@
+{
+  "name": "baky-browser",
+  "private": true,
+  "version": "0.1.12",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "description": "Baky Browser - A web search application",
+  "author": "Martin",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start:electron": "electron . --url=http://localhost:3000",
+    "start": "npm run dev & npm run start:electron",
+    "dist": "npm run build && electron-builder",
+    "dist:msi": "npm run build && electron-builder --win msi",
+    "build-exe": "npm run build && electron-packager . \"Baky Browser\" --platform=win32 --arch=x64 --out=dist_bin --overwrite --icon=public/BakyBrowser.ico --executable-name=\"Baky Browser\" --win32metadata.CompanyName=\"Martin\" --win32metadata.FileDescription=\"Baky Browser\" --win32metadata.ProductName=\"Baky Browser\" --asar --prune --ignore=\"(dist_bin|dist_electron|installer|temp_installer|BakySearchBrowser|Model|.*\\.zip|.*\\.ps1|^/create-.*\\.cjs|^/save-.*\\.cjs|NovĂ˝ prieÄŤinok)\" && node electron/copy-tor-bundle.cjs"
+  },
+  "build": {
+    "appId": "com.baky.searchbrowser",
+    "productName": "Baky Browser",
+    "directories": {
+      "output": "dist_electron"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "tor-bundle",
+        "to": "tor-bundle",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "afterPack": "electron/afterPack.cjs",
+    "fileAssociations": [
+      {
+        "ext": [
+          "htm",
+          "html",
+          "shtml",
+          "xht",
+          "xhtml"
+        ],
+        "name": "HTML Document",
+        "description": "HTML document",
+        "role": "Viewer"
+      }
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "public/BakyBrowser.ico",
+      "executableName": "Baky Browser",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "public/BakyBrowser.ico",
+      "uninstallerIcon": "public/BakyBrowser.ico",
+      "installerHeaderIcon": "public/BakyBrowser.ico"
+    },
+    "msi": {
+      "artifactName": "${productName}-${version}.${ext}",
+      "oneClick": false,
+      "perMachine": false,
+      "runAfterFinish": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Baky Browser",
+      "menuCategory": "Baky Browser",
+      "warningsAsErrors": true
+    }
+  },
+  "dependencies": {
+    "@google/genai": "^1.39.0",
+    "@google/generative-ai": "^0.24.1",
+    "axios": "^1.13.4",
+    "cheerio": "^1.2.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "electron": "^40.1.0",
+    "electron-builder": "^26.7.0",
+    "electron-packager": "^17.1.2",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.0"
+  }
+}

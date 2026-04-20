@@ -1,0 +1,8 @@
+{
+  "name": "Baky Search Browser",
+  "description": "A feature-rich desktop browser simulator with multiple tabs, isolated Viber sessions, bookmarks, and a custom search engine interface inspired by Firefox and Google.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}

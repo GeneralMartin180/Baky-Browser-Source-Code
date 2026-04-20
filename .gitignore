@@ -1,0 +1,37 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist_bin
+dist_electron
+dist-ssr
+*.local
+BakySearchBrowser/
+installer/
+landing-page-fix/
+Model/
+tor-bundle/
+tor-debug-data/
+tor-debug-data-node/
+tor-managed-test/
+public/*.exe
+public/*.msi
+public/*.zip
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
